@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riffz AI</title>
+<style>
+:root{--bg:#eef4ff;--side:#ffffff;--card:#ffffff;--text:#0b1533;--muted:#5a6a94;--line:#d6e2ff;--accent:#3b5bfd;--accent2:#00c2ff;--soft:#e3ebff;--glow:rgba(59,91,253,.22);--shadow:0 10px 32px rgba(59,91,253,.14);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080d24;--side:#0c1330;--card:#121b40;--text:#eaf0ff;--muted:#93a3d6;--line:#243063;--accent:#6d8bff;--accent2:#22d3ee;--soft:#1b2757;--glow:rgba(109,139,255,.26);--shadow:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080d24;--side:#0c1330;--card:#121b40;--text:#eaf0ff;--muted:#93a3d6;--line:#243063;--accent:#6d8bff;--accent2:#22d3ee;--soft:#1b2757;--glow:rgba(109,139,255,.26);--shadow:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;overflow:hidden}
+aside{width:272px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;flex-shrink:0;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.4px;padding:2px 6px 18px}
+.lg{display:inline-block;width:1em;height:1em;color:var(--accent);flex-shrink:0}
+.lg svg,.lg img{width:100%;height:100%;display:block}.lg img{border-radius:24%;object-fit:cover}
+.brand .lg{font-size:1.9rem;filter:drop-shadow(0 4px 8px var(--glow))}
+.new{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:12px 14px;font-weight:600;font-size:.95rem;cursor:pointer;margin-bottom:20px;box-shadow:0 6px 16px var(--glow);transition:transform .15s}
+.new:hover{transform:translateY(-1px)}
+.lbl{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 8px 8px}
+.hist{padding:10px;border-radius:10px;font-size:.9rem;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s}
+.hist:hover,.hist.on{background:var(--soft);color:var(--text)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line);font-size:.9rem;font-weight:500}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:700}
+main{flex:1;display:flex;flex-direction:column;min-width:0;height:100%;position:relative;background:radial-gradient(620px 420px at 100% 100%,rgba(0,194,255,.14),transparent 70%),radial-gradient(700px 380px at 50% -80px,var(--glow),transparent 70%)}
+.top{display:none;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side)}
+.menu{background:none;border:0;color:var(--text);font-size:1.4rem;cursor:pointer}
+.top .brand{padding:0;font-size:1.1rem}.top .brand .lg{font-size:1.5rem}
+#scroll{flex:1;overflow-y:auto;padding:24px 16px}
+.col{max-width:740px;margin:0 auto}
+.hello{text-align:center;margin-top:8vh;animation:up .6s both}
+.hello .lg{font-size:4rem;filter:drop-shadow(0 10px 22px var(--glow))}
+.hello h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:14px 0 6px;letter-spacing:-1px;font-weight:800}
+.hello h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hello p{color:var(--muted);margin:0 0 26px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:all .18s}
+.cd:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent)}
+.cd b{display:block;margin:6px 0 2px;font-size:.95rem}.cd small{color:var(--muted);font-size:.82rem}.cd i{font-style:normal;font-size:1.4rem}
+.row{display:flex;gap:12px;margin:20px 0;animation:up .35s both}
+.row.u{justify-content:flex-end}
+.u .b{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:11px 17px;border-radius:20px 20px 6px 20px;max-width:82%;box-shadow:0 6px 16px var(--glow)}
+.a .lg{font-size:2rem;margin-top:2px}
+.a .b{background:var(--card);border:1px solid var(--line);padding:12px 16px;border-radius:6px 20px 20px 20px;line-height:1.65;max-width:calc(100% - 48px);box-shadow:var(--shadow)}
+.a .b{white-space:pre-wrap}.typing{display:flex;gap:5px;padding:6px 2px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dock{padding:0 16px 14px}
+.box{max-width:740px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px 14px 10px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.box:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+.box textarea{width:100%;border:0;outline:0;resize:none;background:transparent;color:var(--text);font:inherit;font-size:16px;max-height:140px;padding:8px 0}
+#send{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex-shrink:0;transition:transform .15s}
+#send:hover{transform:scale(1.08)}
+.tg{position:absolute;top:4px;right:16px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .2s}.tg:hover{transform:rotate(20deg) scale(1.06)}
+.bar{display:flex;align-items:center;gap:8px}.sp{flex:1}.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer}.ib:hover{background:var(--soft);color:var(--text)}.mdl{font-size:.85rem;color:var(--muted);padding:6px 10px;border-radius:10px;cursor:pointer}.mdl:hover{background:var(--soft)}
+@media (max-width:760px){
+aside{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;z-index:20;transform:translateX(-100%)}
+aside.open{transform:none;box-shadow:6px 0 30px rgba(0,0,0,.3)}
+.top{display:flex}
+.hello{margin-top:4vh}
+}
+</style>
+</head>
+<body>
+<aside id="side">
+<div class="brand"><span class="lg"></span>Riffz AI</div>
+<button class="new" id="new">＋ Obrolan baru</button>
+<div class="lbl">Terbaru</div>
+<div class="hist on">Ide konten TikTok</div>
+<div class="hist">Bantu debug JavaScript</div>
+<div class="hist">Caption untuk toko online</div>
+<div class="hist">Rencana belajar Inggris</div>
+<div class="me"><div class="av">R</div>Pengguna</div>
+</aside>
+<main>
+<div class="top"><button class="menu" id="menu" aria-label="Menu">☰</button><div class="brand"><span class="lg"></span>Riffz AI</div></div>
+<button class="tg" id="tg" aria-label="Ganti tema"></button>
+<div id="scroll"><div class="col" id="col">
+<div class="hello" id="hello"><span class="lg"></span>
+<h1>Halo, ada yang bisa <span>Riffz</span> bantu?</h1>
+<p>Tanya apa saja, mulai dari ide sampai kode.</p>
+<div class="cards">
+<div class="cd" data-q="Ide konten"><i>💡</i><b>Ide konten</b><small>Brainstorming cepat</small></div>
+<div class="cd" data-q="Bantu coding"><i>💻</i><b>Bantu coding</b><small>Debug dan bikin kode</small></div>
+<div class="cd" data-q="Tulis caption"><i>✍️</i><b>Tulis caption</b><small>Singkat dan menarik</small></div>
+<div class="cd" data-q="Jelaskan sesuatu"><i>📚</i><b>Jelaskan sesuatu</b><small>Bahasa sederhana</small></div>
+</div></div>
+</div></div>
+<div class="dock">
+<div class="box"><textarea id="inp" rows="1" placeholder="Ketik pesan untuk Riffz…"></textarea><div class="bar"><button class="ib" aria-label="Tambah">+</button><span class="sp"></span><span class="mdl">Riffz 1 ▾</span><button id="send" aria-label="Kirim">↑</button></div></div>
+</div>
+</main>
+<script>
+var LOGO='<img alt="Riffz AI" src="data:image/jpeg;base64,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">';
+function logos(){document.querySelectorAll('.lg:empty').forEach(function(e){e.innerHTML=LOGO})}logos();
+var col=document.getElementById('col'),sc=document.getElementById('scroll'),inp=document.getElementById('inp'),n=0;
+var R={'ide konten':'Coba tiga ide ini: (1) proses di balik layar, (2) tips singkat 30 detik, (3) before–after hasil kerjamu. Mau kubuatkan skripnya?',
+'bantu coding':'Siap! Ceritakan bahasa pemrogramannya dan error yang muncul, nanti kita bedah bersama.',
+'tulis caption':'Contoh: “Hari baru, riff baru. Yuk gas!” Mau versi lebih santai atau formal?',
+'jelaskan sesuatu':'Tentu. Topik apa yang ingin kamu pahami? Aku jelaskan dengan bahasa sederhana.'};
+var F=['Menarik! Ceritakan sedikit lebih detail ya.','Oke, aku catat. Mau mulai dari bagian mana?','Ide yang bagus. Mari kita kembangkan bersama.'];
+function row(c,t,typing){var r=document.createElement('div');r.className='row '+c;
+if(c==='a'){r.innerHTML='<span class="lg"></span>';}
+var b=document.createElement('div');b.className='b';
+if(typing)b.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';else b.textContent=t;
+r.appendChild(b);col.appendChild(r);logos();sc.scrollTop=sc.scrollHeight;return r}
+var hist=[],busy=false,SYS='Kamu adalah Riffz AI, asisten AI serba bisa yang ramah. Jawab semua pertanyaan: matematika, sains, coding, bahasa, tulisan, dan lainnya. Untuk soal hitungan atau logika, selesaikan langkah demi langkah lalu tegaskan jawaban akhirnya. Balas dalam bahasa yang dipakai pengguna (default Bahasa Indonesia). Gunakan teks biasa tanpa markdown dan tanpa LaTeX; tulis rumus dengan simbol biasa seperti x^2, sqrt(), / dan ×.';
+function fake(t){return R[t.toLowerCase()]||F[n++%F.length]}
+async function send(t){t=(t||inp.value).trim();if(!t||busy)return;var h=document.getElementById('hello');if(h)h.remove();
+row('u',t);inp.value='';inp.style.height='auto';var ty=row('a','',true),bub=ty.querySelector('.b'),out;busy=true;
+hist.push({role:'user',content:t});
+try{var sm=await claude.use('sample');if(!sm)throw 0;
+var msgs=hist.map(function(m,i){return i===0?{role:m.role,content:SYS+'\n\n'+m.content}:m});
+var r=await sm(msgs,{cache:false,modelTier:'default',onText:function(x){bub.textContent=x.text;sc.scrollTop=sc.scrollHeight}});
+out=r.text}catch(e){out=fake(t)}
+bub.textContent=out;hist.push({role:'assistant',content:out});busy=false;sc.scrollTop=sc.scrollHeight}
+document.getElementById('send').onclick=function(){send()};
+inp.addEventListener('keydown',function(e){if(e.k
